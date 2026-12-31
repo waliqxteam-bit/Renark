@@ -1,0 +1,44 @@
+Items marked TO CHECK inside the app. The whole app content also needs teacher review.
+
+[RENARK.html] TO CHECK: a teacher has not reviewed this note.
+[RENARK.html] TO CHECK: notes are written from standard knowle
+[RENARK.html] TO CHECK: not yet verified against the syllabus
+[RENARK.html] Artery that mainly supplies the leg. A transplant artery is often joined to it. TO CHECK.
+[RENARK.html] Vein that mainly drains the leg. TO CHECK.
+[RENARK.html] Black clip that holds the left chamber in place. TO CHECK.
+[RENARK.html] Black clip that holds the middle chamber in place. TO CHECK.
+[RENARK.html] Cap on top of the left chamber. TO CHECK.
+[RENARK.html] Cap and inner stem of the middle chamber. TO CHECK.
+[RENARK.html] real hollow fibres run straight. TO CHECK.
+[RENARK.html] TO CHECK: a teacher has not confirmed this list.
+[RENARK.html] TO CHECK: a teacher has not reviewed this topic.
+[RENARK.html] TO CHECK: not yet approved by our unit
+[RENARK.html] TO CHECK: clamp positions around the saline T ne
+[RENARK.html] TO CHECK: not yet approved by our unit.
+[RENARK.html] TO CHECK: a teacher has not reviewed this.
+[RENARK.html] Brings electricity into the machine. TO CHECK.
+[RENARK.html] Keeps some functions working for a short time if mains power fails. TO CHECK.
+[RENARK.html] Converts mains power to the voltages the circuits need. TO CHECK.
+[RENARK.html] Runs the treatment settings and drives pumps, heater and valves. TO CHECK.
+[RENARK.html] Independently watches the limits and puts the machine in a safe state. TO CHECK.
+[RENARK.html] Signals from pressure, air, conductivity, temperature and blood leak sensors. TO CHECK.
+[RENARK.html] Switch and control pumps, heater, valves and the venous clamp. TO CHECK.
+[RENARK.html] Where settings are entered and readings shown. TO CHECK.
+[RENARK.html] Sound and light that warn staff. TO CHECK.
+[RENARK.html] TO CHECK: new in Phase 5, a teacher has not revi
+[RENARK.html] TO CHECK: ask your teacher
+[RENARK.html] Note the TO CHECK rows.
+[RENARK.html] if(!d||/TO CHECK|teacher|^Schematic part|No confirmed de
+[RENARK.html] s&&!/^TO CHECK|^3D model/i.test(s)
+[models/lessons.js] /* Teacher-style spoken lessons, one entry per step or table row. TO CHECK: written by the developer, not approved
+[models/lessons.js] . TO CHECK. */
+[models/p5_answers.js] /* Model answer points for repeated past-paper topics. TO CHECK by a teacher. */
+[models/p5_answers2.js] /* More answer points for past-paper topics. TO CHECK by a teacher. */
+[models/p5_more.js] /* Phase 5 update. All new facts are TO CHECK until a teacher approves them. */
+[models/p5_more.js] General reference. The prescription and unit protocol decide. TO CHECK.
+[models/p5_more.js] Practice questions written for this app, not past papers. Mark values are for practice. TO CHECK.
+[models/p5_papers.js] Show answer points (TO CHECK)
+[models/p6_long.js] /* Long written answers with drawings. TO CHECK by a teacher. */
+[models/p7_body.js] /* Drugs and fluids: blue hologram body, route journeys, floating inside view. Teaching schematic, not to scale. TO CHECK with your teacher. */
+[models/p8_real.js] Washable, seamless flooring. TO CHECK.
+[models/p8_real.js] Unit walls with protective border rail. TO CHECK.
