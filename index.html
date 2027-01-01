@@ -5229,7 +5229,8 @@ let DOCS;function docs(){if(DOCS)return DOCS;DOCS=[];const add=(text,title,k)=>/
  Object.entries(TOP).forEach(([k,t])=>{(t.notes?.pts||[]).forEach(p=>add(p,t.t,k));(t.q||[]).forEach(q=>q.o&&q.o[q.a]!=null&&add(q.q+" Answer: "+q.o[q.a],t.t,k))});
  Object.values(window.PT||{}).flat().forEach(p=>Array.isArray(p)&&p[1]&&add(p[0]+": "+p[1],p[0]));return DOCS}
 async function ask(){const q=$("#nenQ").value.trim();if(!q)return;const L=$("#nenLog"),say=(t,c)=>{const p=document.createElement("p");p.textContent=t;if(c)p.className=c;L.append(p);L.scrollTop=L.scrollHeight;return p};
- say(q,"me");$("#nenQ").value="";const w=[...new Set(words(q))];
+ say(q,"me");$("#nenQ").value="";if(/\bfounder\b|\baj[u]?sal\b|\b[wv]alix\b|shift academy|\bmhps\b|who (is behind|made|created|built|developed|founded|owns) (this app|the app|renark|you\b|nen\b)/i.test(q)){say("Renark was founded by Ajsal Ansar, a tech-based researcher. Renark is a project of his company, Walix. He is also the founder of Shift Academy, MHPS and other ventures. His father is Ansar Muhammad and his mother is Sajitha Ansar.");return}
+ const w=[...new Set(words(q))];
  const hits=docs().map(d=>{const n=w.filter(x=>d.w.has(x)||d.h.has(x)).length;return{d,n,s:n*3+w.filter(x=>d.h.has(x)).length}}).filter(h=>h.n&&h.n>=Math.ceil(w.length*.7)).sort((a,b)=>b.s-a.s).slice(0,3);
  if(hits.length){say(hits.map(h=>h.d.text.replace(/<[^>]+>/g,"")).join("\n\n")).style.whiteSpace="pre-line";const k=hits[0].d.k;
   if(k){const b=document.createElement("button");b.className="chip";b.textContent="Open "+TOP[k].t;b.onclick=()=>{nen(false);openTopic(k)};L.append(b)}return}
@@ -5540,7 +5541,7 @@ const lm=loadModel;loadModel=function(k){fx.hidden=true;fx.innerHTML="";cancelAn
 let af=0;
 const sm=setModel;setModel=function(m,real,msg,retry){sm(m,real,msg,retry);if(!real)return;
  parts.forEach(p=>p.userData.label=p.userData.label.replace(/(_\d+)+$/,"").replace(/_/g," ").replace(/(artery|vein|Kidney|Ureter)([lr])$/,(x,n,d)=>n+(d==="l"?" (left)":" (right)")));fillChips();
- if(tk==="kidney"||tk==="kcut")tapCut(m);if(tk==="nephron")flow(m)};
+ window.halfCut=()=>{if(model===m)cut(m)};if(tk==="nephron")flow(m)};
 /* whole kidney first; the first tap (not a drag) opens the cut */
 function tapCut(m){const c=renderer.domElement;let x,y;c.onpointerdown_cut&&c.removeEventListener("pointerdown",c.onpointerdown_cut);
  c.onpointerdown_cut=e=>{x=e.clientX;y=e.clientY;addEventListener("pointerup",u=>{if(model!==m){c.removeEventListener("pointerdown",c.onpointerdown_cut);return}if(Math.hypot(u.clientX-x,u.clientY-y)<8){c.removeEventListener("pointerdown",c.onpointerdown_cut);cut(m)}},{once:true})};c.addEventListener("pointerdown",c.onpointerdown_cut)}
