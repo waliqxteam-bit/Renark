@@ -60,3 +60,43 @@ const bar=document.createElement("div");bar.id="pbar";bar.hidden=true;P.insertBe
 bar.innerHTML=[["prev","⏮\uFE0E","Previous step"],["play","▶\uFE0E","Play"],["next","⏭\uFE0E","Next step"],["again","↻","Replay"]].map(([a,g,l])=>`<button data-x="${a}" aria-label="${l}">${g}</button>`).join("");
 bar.onclick=e=>{const b=e.target.closest("button"),o=b&&pane.querySelector(`[data-p="${b.dataset.x}"]`);if(o)o.click()};
 setInterval(()=>{const o=pane.querySelector('[data-p="play"]'),b=bar.children[1];bar.hidden=!o;if(!o)return;const on=o.textContent==="Pause";b.textContent=on?"⏸\uFE0E":"▶\uFE0E";b.setAttribute("aria-label",on?"Pause":"Play")},200)}));
+/* Layout self-correction, bigger explode line, half cut button, procedure subtitles. */
+addEventListener("load",()=>setTimeout(()=>{const q=s=>document.querySelector(s),V=q("#viewer"),S=q("#stage"),P=q("#panel"),pane=q("#pane"),mq=matchMedia("(max-width:899px)");
+document.head.insertAdjacentHTML("beforeend",`<style>
+#exl{font-size:12px!important;padding:4px 0 6px!important}#viewer #exl input{height:38px}
+#viewer #exl input::-webkit-slider-runnable-track{height:4px;border-radius:2px}
+#viewer #exl input::-webkit-slider-thumb{width:46px;height:20px;margin-top:-8px;border-radius:10px}
+#viewer #exl input::-moz-range-track{height:4px}
+#viewer.nocut #fx{display:none!important}#hcut{display:block;margin:18px 0 4px;padding:10px 18px}
+#sub{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;margin:0;padding:8px 12px;border-radius:12px;background:#000b;color:#fff;font:600 14px/1.35 var(--font);text-align:center;pointer-events:none}
+@media(max-width:899px){#viewer{position:fixed;inset:0}#viewer#viewer.low.hasbar{--panelh:136px}#viewer.low.hasbar .panel{height:136px}#viewer.low.hasbar #pbar{display:flex}}</style>`);
+S.insertAdjacentHTML("beforeend",'<p id="sub" hidden aria-hidden="true"></p>');const sub=q("#sub");
+new ResizeObserver(()=>dispatchEvent(new Event("resize"))).observe(S);
+let last,open=false;
+const slider=()=>q('input[aria-label="Cut depth"]');
+setInterval(()=>{if(V.hidden){last=null;return}
+ if(tk!==last){last=tk;open=false;V.scrollTop=0;scrollTo(0,0)}
+ /* keep the panel sitting right on top of the menu, whatever the phone reports */
+ const pill=q("#pill");
+ if(mq.matches&&pill){const gap=Math.round(V.getBoundingClientRect().bottom-pill.getBoundingClientRect().top+6);
+  if(gap>30&&gap<200){P.style.bottom=gap+"px";S.style.bottom=gap+P.offsetHeight+"px"}}else{P.style.bottom=S.style.bottom=""}
+ const kid=tk==="kidney"||tk==="kcut";V.classList.toggle("nocut",kid&&!open);
+ let b=q("#hcut");const want=kid&&q("#t-3d").getAttribute("aria-selected")==="true";
+ if(!want)b&&b.remove();else if(!b){b=document.createElement("button");b.id="hcut";b.className="ghost glass";b.textContent="Half cut";pane.append(b);
+  b.onclick=()=>{open=!open;if(open){if(!slider())halfCut();if(mq.matches){V.classList.remove("low");pane.scrollTop=0}}else{const i=slider();if(i){i.value=0;i.oninput()}}}}
+ const pt=S.classList.contains("proc")&&pane.querySelector("#pt");
+ V.classList.toggle("hasbar",!!pt);
+ if(pt){const n=pt.querySelector(".num"),t=pt.querySelector("b");sub.textContent=(n?n.textContent+": ":"")+(t?t.textContent:"")}
+ if(!S.classList.contains("proc"))sub.textContent="";sub.hidden=!sub.textContent},200)}));
+/* Laptop: keep the dark procedure view clear of the side menu. */
+document.head.insertAdjacentHTML("beforeend","<style>@media(min-width:900px){#viewer #stage.proc{left:100px}}</style>");
+/* Play lesson and Steps: show the current step as a slim subtitle on the 3D view. */
+addEventListener("load",()=>setTimeout(()=>{const q=s=>document.querySelector(s),S=q("#stage"),V=q("#viewer"),pane=q("#pane");
+document.head.insertAdjacentHTML("beforeend",`<style>
+#viewer #stage #xc,#ssub{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;margin:0;padding:7px 12px;max-height:84px;overflow:auto;border:0;border-radius:12px;background:color-mix(in srgb,var(--solid) 90%,transparent);color:var(--text-strong);font:600 14px/1.35 var(--font);text-align:center;box-shadow:0 4px 14px #0002}
+#viewer #stage #xc[hidden],#ssub[hidden]{display:none}
+#stage #xc b{font-size:11px;opacity:.65;margin-right:6px}#stage #xc p{display:inline;margin:0}
+@media(max-width:899px){#viewer #stage #xc,#viewer #ssub{bottom:60px}}</style>`);
+S.insertAdjacentHTML("beforeend",'<p id="ssub" hidden></p>');const t=q("#ssub");
+setInterval(()=>{const c=q("#xc");if(c.parentNode!==S)S.append(c);const li=!V.hidden&&!S.classList.contains("proc")&&q("#xc").hidden&&q("#t-steps").getAttribute("aria-selected")==="true"&&pane.querySelector(".steps li[aria-current=step]");
+ t.hidden=!li;if(li&&t.textContent!==li.textContent)t.textContent=li.textContent},200)}));
