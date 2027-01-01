@@ -5667,7 +5667,7 @@ const lm=loadModel,got={};loadModel=function(k){stopPlay();card.hidden=true;
  if(!file||got[key])return lm(k);
  parts=[];if(model){scene.remove(model);model=null}$("#sk").classList.remove("off");$("#sNote").hidden=false;$("#sNoteT").textContent="Loading model…";$("#retry").hidden=true;
  const s=document.createElement("script");s.src="models/"+file+".js";s.onload=()=>{got[key]=1;s.remove();if(tk===k&&cur==="viewer")lm(k)};
- s.onerror=()=>{s.remove();$("#sNoteT").textContent="Model file missing: models/"+file+".js. Keep the models folder next to this app."};if(file==="o_hiv"){const a=document.createElement("script");a.src="models/o_hiv_a.js";a.onload=()=>{a.remove();document.body.append(s)};a.onerror=()=>{a.remove();s.onerror()};document.body.append(a)}else document.body.append(s)};
+ s.onerror=()=>{s.remove();$("#sNoteT").textContent="Model file missing: models/"+file+".js. Keep the models folder next to this app."};const pre={o_hiv:"o_hiv_a",o_monitor_with_heart_rate:"o_monitor_a"}[file];if(pre){const a=document.createElement("script");a.src="models/"+pre+".js";a.onload=()=>{a.remove();document.body.append(s)};a.onerror=()=>{a.remove();s.onerror()};document.body.append(a)}else document.body.append(s)};
 /* guided zoom: glide to a part, or back to the whole model; double tap zooms in */
 let zr=0;
 function glide(t,dist){const id=++zr,t0=ctl.target.clone(),d0=cam.position.clone().sub(t0),r0=d0.length(),s=performance.now();d0.normalize();
